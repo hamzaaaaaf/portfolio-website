@@ -101,4 +101,4 @@ Pushing to `main` deploys automatically.
 
 ## Credits
 
-Dashboard design, artwork and sounds from DashX360 by ZivvoZ. Unofficial non-commercial fan project: Xbox and related names, logos, imagery and sounds are property of Microsoft, and this site isn't affiliated with or endorsed by Microsoft.
+Dashboard design, artwork and sounds from DashX360 by ZivvoZ; the achievement, sign-in and message sent sounds are from a rip of the 360's own dashboard sounds. Unofficial non-commercial fan project: Xbox and related names, logos, imagery and sounds are property of Microsoft, and this site isn't affiliated with or endorsed by Microsoft.

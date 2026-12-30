@@ -204,6 +204,7 @@
   const Sound = (() => {
     const FILES = {
       startup: 'startup.wav', 'notify-popup': 'notify.wav',
+      achievement: 'achievement.mp3', 'sign-in': 'sign-in.mp3', sent: 'sent.mp3',
       'page-left': 'page-right.mp3', 'page-right': 'page-left.mp3', tab: 'page-right.mp3',
       select: 'select.mp3', 'settings-box': 'select-alt.mp3', 'menu-in': 'menu-in.wav', 'menu-out': 'menu-out.wav',
       back: 'back.mp3', focus: 'focus.wav', hover: 'focus.wav',
@@ -252,7 +253,7 @@
     g[id] = Date.now();
     store.set('achievements', g);
     refreshScore();
-    toast('Achievement unlocked', `${a.g}G - ${a.t}`);
+    toast('Achievement unlocked', `${a.g}G - ${a.t}`, 'achievement');
   }
 
   /* ================= Icons (Segoe MDL2 stand-ins) ================= */
@@ -499,20 +500,20 @@
   const toastEl = $('.toast'), toastQueue = [];
   [`${A}ui/xbox-orb.webp`, `${A}ui/live-alert.webp`].forEach((u) => { new Image().src = u; });
   let toastBusy = false;
-  function toast(l1, l2) {
+  // sound: the cue it pops up with, when it has one of its own.
+  function toast(l1, l2, sound = 'notify-popup') {
     if (toastQueue.length > 3) toastQueue.splice(3);
-    toastQueue.push([l1, l2]);
+    toastQueue.push([l1, l2, sound]);
     if (!toastBusy) runToasts();
   }
   async function runToasts() {
     toastBusy = true;
     while (toastQueue.length) {
-      const [l1, l2] = toastQueue.shift();
-      await toastSequence(l1, l2);
+      await toastSequence(...toastQueue.shift());
     }
     toastBusy = false;
   }
-  async function toastSequence(l1, l2) {
+  async function toastSequence(l1, l2, sound) {
     const glow = $('.toast__glow', toastEl), pill = $('.toast__pill', toastEl), icon = $('.toast__icon', toastEl), text = $('.toast__text', toastEl);
     const [t1, t2] = $$('div', text);
     t1.textContent = l1; t2.textContent = l2;
@@ -526,7 +527,7 @@
     toastEl.style.opacity = 1;
     anim(icon, [{ opacity: 0 }, { opacity: 1 }], 150, E.cubicOut);
     const grow = anim(icon, [{ transform: 'scale(.56)' }, { transform: 'scale(1.04)' }], 180, E.cubicOut);
-    sfx('notify-popup');
+    sfx(sound);
     await grow.finished;
     icon.classList.add('blink');
     await anim(icon, [{ transform: 'scale(1.04)' }, { transform: 'scale(1)' }], 115, E.cubicOut).finished;
@@ -1421,7 +1422,7 @@
     Object.assign(draft, { name: '', email: '', message: '', opened: 0, focus: 0, status: '', sending: false });
     achieve('mailman');
     Win.close();
-    toast('Message sent', 'Hamza will reply by email');
+    toast('Message sent', 'Hamza will reply by email', 'sent');
   }
 
   // The Xbox 360 keyboard: letters and numbers in a grid, then Shift, Symbols,
@@ -2177,7 +2178,7 @@
     booting = false;
     focusDefault();
     await wait(120);
-    toast(`${ME.tag} signed`, 'in to Xbox LIVE');
+    toast(`${ME.tag} signed`, 'in to Xbox LIVE', 'sign-in');
     signedIn();
   }
   // The ring fades, then the dashboard scales up into place with its tiles sweeping in.
