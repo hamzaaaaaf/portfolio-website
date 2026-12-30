@@ -82,6 +82,8 @@ for theme in sorted(t for t in os.listdir(os.path.join(SRC, 'Custom Files', 'The
         save(im.resize((1280, 720), Image.LANCZOS), f'themes/{theme.lower()}/{part}.webp', quality=80)
 
 # ---------- Sounds and the boot video (copied untouched) ----------
+# achievement.mp3, sign-in.mp3 and sent.mp3 are not made here: they are tracks 05,
+# 07 and 16 of the "Xbox 360/Early Xbox One Dashboard Sounds" rip, untouched.
 SOUNDS = {
     'startup.wav': 'startup-after-loading.wav',
     'notify.wav': 'notify-popup.wav',
